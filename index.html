@@ -1,31 +1,474 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rayon Solaire Plus, matériels solaires à Bamako</title>
-<link rel="stylesheet" href="style.css"></head><body>
-<div class="top"><span>Bienvenue chez Rayon Solaire Plus</span><a href="tel:+22373193303">+223 73 19 33 03</a></div>
-<nav><b>☀️ Rayon Solaire Plus</b><a href="#g">Produits</a><a href="#services">Services</a><a href="#contact">Contact</a><a href="#panier">Panier (<span id="n">0</span>)</a></nav>
-<div class="m"><aside id="f"></aside><main>
-<input id="q" type="search" placeholder="Rechercher un produit" aria-label="Rechercher un produit">
-<div id="g"></div>
-<section id="panier"><h2>Votre panier</h2><div id="l"></div></section>
-<section id="services"><h2>Nos services</h2><p>Vente de matériel, installation et prestation de service.</p></section>
-<section id="contact"><h2>Contact</h2><p>Titibougou, route de Koulikoro, en face de la Résidence Alpha Oumar Konaré, Bamako, Mali.</p>
-<p>Tél. : <a href="tel:+22373193303">73 19 33 03</a>, <a href="tel:+22360599831">60 59 98 31</a>, <a href="tel:+22376838889">76 83 88 89</a>, <a href="tel:+22366838889">66 83 88 89</a></p>
-<p><a href="mailto:rayonsolaire2024@gmail.com">rayonsolaire2024@gmail.com</a></p></section></main></div>
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Rayon Solaire Plus</title><style>
+        :root {
+            --primary: #f59e0b;
+            --primary-dark: #d97706;
+            --secondary: #0f172a;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 420px;
+            margin: 0 1.5rem;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            border: none;
+            outline: none;
+            font-size: 0.95rem;
+        }
+
+        .cart-btn {
+            background-color: var(--primary);
+            color: var(--secondary);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-btn:hover {
+            background-color: var(--primary-dark);
+            color: var(--white);
+        }
+
+        .cart-count {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 2px 7px;
+            border-radius: 50%;
+            font-size: 0.8rem;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--secondary) 0%, #1e293b 100%);
+            color: var(--white);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 2rem auto;
+            padding: 0 5%;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.1rem;
+            border: 1px solid var(--border);
+            background: var(--white);
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--secondary);
+            color: var(--white);
+            border-color: var(--secondary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            padding: 0.75rem;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .product-info {
+            padding: 1.1rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-cat {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .product-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.45rem;
+        }
+
+        .product-desc {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 0.8rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .product-price {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .add-btn {
+            background: var(--secondary);
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 0.85rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .add-btn:hover {
+            background: var(--primary);
+            color: var(--secondary);
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 200;
+        }
+
+        .overlay.open { display: block; }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background: var(--white);
+            z-index: 201;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.3s ease;
+        }
+
+        .cart-drawer.open { right: 0; }
+
+        .cart-header {
+            padding: 1.2rem;
+            background: var(--secondary);
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 0.9rem;
+            margin-bottom: 0.9rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            border: 1px solid var(--border);
+            background: var(--bg-light);
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cart-footer {
+            padding: 1.2rem;
+            border-top: 1px solid var(--border);
+            background: var(--bg-light);
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--primary);
+            color: var(--secondary);
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .checkout-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--white);
+            width: 90%;
+            max-width: 480px;
+            border-radius: 10px;
+            padding: 1.8rem;
+            z-index: 300;
+            display: none;
+        }
+
+        .modal.open { display: block; }
+
+        .form-group { margin-bottom: 1rem; }
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.65rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 1.2rem;
+        }
+
+        .btn-cancel {
+            flex: 1;
+            padding: 0.75rem;
+            background: var(--border);
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-confirm {
+            flex: 2;
+            padding: 0.75rem;
+            background: var(--success);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--secondary);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 400;
+        }
+
+        .toast.show { opacity: 1; }
+
+        footer {
+            background: var(--secondary);
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem 5%;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            header { flex-wrap: wrap; gap: 10px; }
+            .search-bar { order: 3; max-width: 100%; margin: 0; width: 100%; }
+        }
+    
+@media(max-width:650px){header{flex-wrap:wrap;gap:.6rem}.search-bar{order:3;flex-basis:100%;max-width:none;margin:0}}</style></head><body>
+<header><a href="#" class="logo">RAYON SOLAIRE <span>PLUS</span></a>
+<div class="search-bar"><input type="search" id="q" placeholder="Rechercher un produit..." aria-label="Rechercher"></div>
+<button class="cart-btn" id="open">Panier <span class="cart-count" id="count">0</span></button></header>
+<section class="hero"><h1>Équipements Solaires &amp; Batteries de Stockage</h1><p>Vente, installation et prestation de service à Titibougou, Bamako.</p></section>
+<main class="container"><div class="filters" id="filters"></div><div class="products-grid" id="grid">Chargement...</div></main>
+<div class="overlay" id="overlay"></div>
+<aside class="cart-drawer" id="drawer"><div class="cart-header"><h3>Votre Panier</h3><button class="close-btn" aria-label="Fermer">&times;</button></div>
+<div class="cart-items" id="items"></div><div class="cart-footer"><div class="total-row"><span>Total :</span><span id="total"></span></div>
+<button class="checkout-btn" id="checkout">Passer la commande</button></div></aside>
+<div class="modal" id="modal"><h2>Finaliser la commande</h2><form id="order">
+<div class="form-group"><label>Nom complet *</label><input name="nom" required></div>
+<div class="form-group"><label>Téléphone (WhatsApp / Appel) *</label><input name="tel" type="tel" required></div>
+<div class="form-group"><label>Adresse de livraison *</label><textarea name="adr" rows="2" required></textarea></div>
+<div class="form-group"><label>Mode de paiement souhaité *</label><select name="pay"><option>Paiement à la livraison</option><option>Orange Money</option><option>Wave</option><option>Moov Money</option></select></div>
+<div class="modal-actions"><button type="button" class="btn-cancel">Annuler</button><button class="btn-confirm">Envoyer par e-mail</button></div></form></div>
+<div class="toast" id="toast">Produit ajouté au panier</div>
+<footer><p>Rayon Solaire Plus, route de Koulikoro, en face de la Résidence Alpha Oumar Konaré, Titibougou.</p>
+<p>Tél. : +223 73 19 33 03 / 60 59 98 31 / 76 83 88 89 / 66 83 88 89</p><p>rayonsolaire2024@gmail.com</p></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
-const ech=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let P=[];const cart={};let cat='Tous';const $=i=>document.getElementById(i);
-function show(){
-$('g').innerHTML=P.map((p,i)=>(cat=='Tous'||p[2]==cat)&&p[0].toLowerCase().includes($('q').value.toLowerCase())?`<article><img src="${p[3]}" alt="${p[0]}"><h3>${p[0]}</h3><p>${p[1]}<br><strong>${p[4]===null?'Prix sur demande':p[4].toLocaleString('fr-FR')+' FCFA'}</strong></p><button class="add" data-i="${i}">Ajouter au panier</button></article>`:'').join('')||'<p>Aucun produit trouvé. Essayez un autre mot.</p>';
-$('f').innerHTML=['Tous',...new Set(P.map(p=>p[2]))].map(c=>`<button data-c="${c}" aria-pressed="${c==cat}">${c}</button>`).join('');}
-function panier(){const k=Object.keys(cart);$('n').textContent=k.reduce((s,i)=>s+cart[i],0);
-const body='Bonjour, je souhaite connaître le prix de :\n'+k.map(i=>cart[i]+' x '+P[i][0]).join('\n');
-$('l').innerHTML=k.length?k.map(i=>`<p>${cart[i]} × ${P[i][0]} <button data-r="${i}">Retirer</button></p>`).join('')+`<a class="go" href="mailto:rayonsolaire2024@gmail.com?subject=Demande%20de%20prix&body=${encodeURIComponent(body)}">Envoyer la demande par e-mail</a>`:'<p>Votre panier est vide. Ajoutez un produit pour demander son prix.</p>';}
-document.addEventListener('click',e=>{const d=e.target.dataset;if(d.c){cat=d.c;show()}if(d.i){cart[d.i]=(cart[d.i]||0)+1;panier();e.target.textContent='Ajouté au panier'}if(d.r){delete cart[d.r];panier()}});
-$('q').oninput=show;panier();
-db.from('produits').select().order('id').then(({data,error})=>{
-if(error){$('g').textContent='Impossible de charger les produits. Actualisez la page.';return}
-P=data.map(p=>[ech(p.nom),ech(p.desc),ech(p.cat),ech(p.photo),p.prix]);show()});
+const $=i=>document.getElementById(i),fcfa=n=>n.toLocaleString('fr-FR')+' FCFA';
+const ech=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const vide="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240"><rect width="400" height="240" fill="#f1f5f9"/><text x="200" y="125" text-anchor="middle" fill="#64748b" font-family="Arial">Photo à venir</text></svg>');
+let P=[],cat='Tous',cart={};
+try{cart=JSON.parse(localStorage.getItem('rsp_panier'))||{}}catch{}
+const prix=p=>p.prix===null?'Prix sur demande':fcfa(p.prix);
+const lignes=()=>P.filter(p=>cart[p.id]);
+const total=()=>lignes().reduce((s,p)=>s+(p.prix||0)*cart[p.id],0);
+function produits(){const q=$('q').value.toLowerCase();
+$('filters').innerHTML=['Tous',...new Set(P.map(p=>p.cat))].map(c=>`<button class="filter-btn ${c==cat?'active':''}" data-cat="${ech(c)}">${ech(c)}</button>`).join('');
+$('grid').innerHTML=P.filter(p=>(cat=='Tous'||p.cat==cat)&&(p.nom+' '+p.desc).toLowerCase().includes(q)).map(p=>`<div class="product-card"><img class="product-img" src="${ech(p.photo)||vide}" alt="${ech(p.nom)}" onerror="this.onerror=null;this.src=vide"><div class="product-info"><div class="product-cat">${ech(p.cat)}</div><div class="product-title">${ech(p.nom)}</div><div class="product-desc">${ech(p.desc)}</div><div class="product-footer"><span class="product-price">${prix(p)}</span><button class="add-btn" data-add="${p.id}">Ajouter</button></div></div></div>`).join('')||'<p>Aucun produit trouvé.</p>';}
+function panier(){try{localStorage.setItem('rsp_panier',JSON.stringify(cart))}catch{}
+const l=lignes();$('count').textContent=l.reduce((s,p)=>s+cart[p.id],0);$('total').textContent=fcfa(total());$('checkout').disabled=!l.length;
+$('items').innerHTML=l.map(p=>`<div class="cart-item"><div><strong>${ech(p.nom)}</strong><br>${prix(p)}</div><div class="qty-controls"><button class="qty-btn" data-moins="${p.id}">-</button>${cart[p.id]}<button class="qty-btn" data-plus="${p.id}">+</button></div></div>`).join('')||'<p>Votre panier est vide.</p>';}
+function voir(d,m){$('drawer').classList.toggle('open',d);$('modal').classList.toggle('open',m);$('modal').style.display=m?'block':'none';$('overlay').classList.toggle('open',d||m);}
+document.addEventListener('click',e=>{const t=e.target.closest('button,#overlay');if(!t)return;const d=t.dataset;
+if(d.cat){cat=d.cat;produits()}
+const id=d.add||d.plus;if(id){cart[id]=(cart[id]||0)+1;panier();if(d.add){$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2000)}}
+if(d.moins){if(--cart[d.moins]<1)delete cart[d.moins];panier()}
+if(t.id=='open')voir(true,false);if(t.id=='checkout')voir(false,true);
+if(t.id=='overlay'||t.matches('.close-btn,.btn-cancel'))voir(false,false)});
+$('q').oninput=produits;
+$('order').onsubmit=e=>{e.preventDefault();const f=e.target.elements;
+const txt=`Commande de ${f.nom.value}\nTéléphone : ${f.tel.value}\nAdresse : ${f.adr.value}\nPaiement : ${f.pay.value}\n\n`+lignes().map(p=>`${cart[p.id]} x ${p.nom} (${prix(p)})`).join('\n')+`\n\nTotal des prix affichés : ${fcfa(total())}`;
+location.href='mailto:rayonsolaire2024@gmail.com?subject=Commande&body='+encodeURIComponent(txt)};
+panier();
+db.from('produits').select().order('id').then(({data,error})=>{if(error){$('grid').textContent='Impossible de charger les produits. Actualisez la page.';return}P=data;produits();panier()});
 </script></body></html>
