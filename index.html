@@ -437,13 +437,15 @@
 <div class="form-group"><label>Téléphone (WhatsApp / Appel) *</label><input name="tel" type="tel" required></div>
 <div class="form-group"><label>Adresse de livraison *</label><textarea name="adr" rows="2" required></textarea></div>
 <div class="form-group"><label>Mode de paiement souhaité *</label><select name="pay"><option>Paiement à la livraison</option><option>Orange Money</option><option>Wave</option><option>Moov Money</option></select></div>
-<div class="modal-actions"><button type="button" class="btn-cancel">Annuler</button><button class="btn-confirm">Envoyer par e-mail</button></div></form></div>
+<div class="modal-actions"><button type="button" class="btn-cancel">Annuler</button><button class="btn-confirm" value="mail">E-mail</button><button class="btn-confirm" value="wa" style="background:#25d366;color:#0f172a">WhatsApp</button></div></form></div>
 <div class="toast" id="toast">Produit ajouté au panier</div>
 <footer><p>Rayon Solaire Plus, route de Koulikoro, en face de la Résidence Alpha Oumar Konaré, Titibougou.</p>
 <p>Tél. : +223 73 19 33 03 / 60 59 98 31 / 76 83 88 89 / 66 83 88 89</p><p>rayonsolaire2024@gmail.com</p></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
+// Numéro WhatsApp de la boutique : indicatif 223 puis le numéro, sans espaces
+const WHATSAPP='22373193303';
 const $=i=>document.getElementById(i),fcfa=n=>n.toLocaleString('fr-FR')+' FCFA';
 const ech=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const vide="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240"><rect width="400" height="240" fill="#f1f5f9"/><text x="200" y="125" text-anchor="middle" fill="#64748b" font-family="Arial">Photo à venir</text></svg>');
@@ -468,7 +470,8 @@ if(t.id=='overlay'||t.matches('.close-btn,.btn-cancel'))voir(false,false)});
 $('q').oninput=produits;
 $('order').onsubmit=e=>{e.preventDefault();const f=e.target.elements;
 const txt=`Commande de ${f.nom.value}\nTéléphone : ${f.tel.value}\nAdresse : ${f.adr.value}\nPaiement : ${f.pay.value}\n\n`+lignes().map(p=>`${cart[p.id]} x ${p.nom} (${prix(p)})`).join('\n')+`\n\nTotal des prix affichés : ${fcfa(total())}`;
-location.href='mailto:rayonsolaire2024@gmail.com?subject=Commande&body='+encodeURIComponent(txt)};
+if(e.submitter?.value=='wa')location.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(txt);
+else location.href='mailto:rayonsolaire2024@gmail.com?subject=Commande&body='+encodeURIComponent(txt)};
 panier();
 db.from('produits').select().order('id').then(({data,error})=>{if(error){$('grid').textContent='Impossible de charger les produits. Actualisez la page.';return}P=data;produits();panier()});
 </script></body></html>
