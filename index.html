@@ -1,0 +1,31 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rayon Solaire Plus, matériels solaires à Bamako</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="top"><span>Bienvenue chez Rayon Solaire Plus</span><a href="tel:+22373193303">+223 73 19 33 03</a></div>
+<nav><b>☀️ Rayon Solaire Plus</b><a href="#g">Produits</a><a href="#services">Services</a><a href="#contact">Contact</a><a href="#panier">Panier (<span id="n">0</span>)</a></nav>
+<div class="m"><aside id="f"></aside><main>
+<input id="q" type="search" placeholder="Rechercher un produit" aria-label="Rechercher un produit">
+<div id="g"></div>
+<section id="panier"><h2>Votre panier</h2><div id="l"></div></section>
+<section id="services"><h2>Nos services</h2><p>Vente de matériel, installation et prestation de service.</p></section>
+<section id="contact"><h2>Contact</h2><p>Titibougou, route de Koulikoro, en face de la Résidence Alpha Oumar Konaré, Bamako, Mali.</p>
+<p>Tél. : <a href="tel:+22373193303">73 19 33 03</a>, <a href="tel:+22360599831">60 59 98 31</a>, <a href="tel:+22376838889">76 83 88 89</a>, <a href="tel:+22366838889">66 83 88 89</a></p>
+<p><a href="mailto:rayonsolaire2024@gmail.com">rayonsolaire2024@gmail.com</a></p></section></main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const ech=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let P=[];const cart={};let cat='Tous';const $=i=>document.getElementById(i);
+function show(){
+$('g').innerHTML=P.map((p,i)=>(cat=='Tous'||p[2]==cat)&&p[0].toLowerCase().includes($('q').value.toLowerCase())?`<article><img src="${p[3]}" alt="${p[0]}"><h3>${p[0]}</h3><p>${p[1]}<br><strong>${p[4]===null?'Prix sur demande':p[4].toLocaleString('fr-FR')+' FCFA'}</strong></p><button class="add" data-i="${i}">Ajouter au panier</button></article>`:'').join('')||'<p>Aucun produit trouvé. Essayez un autre mot.</p>';
+$('f').innerHTML=['Tous',...new Set(P.map(p=>p[2]))].map(c=>`<button data-c="${c}" aria-pressed="${c==cat}">${c}</button>`).join('');}
+function panier(){const k=Object.keys(cart);$('n').textContent=k.reduce((s,i)=>s+cart[i],0);
+const body='Bonjour, je souhaite connaître le prix de :\n'+k.map(i=>cart[i]+' x '+P[i][0]).join('\n');
+$('l').innerHTML=k.length?k.map(i=>`<p>${cart[i]} × ${P[i][0]} <button data-r="${i}">Retirer</button></p>`).join('')+`<a class="go" href="mailto:rayonsolaire2024@gmail.com?subject=Demande%20de%20prix&body=${encodeURIComponent(body)}">Envoyer la demande par e-mail</a>`:'<p>Votre panier est vide. Ajoutez un produit pour demander son prix.</p>';}
+document.addEventListener('click',e=>{const d=e.target.dataset;if(d.c){cat=d.c;show()}if(d.i){cart[d.i]=(cart[d.i]||0)+1;panier();e.target.textContent='Ajouté au panier'}if(d.r){delete cart[d.r];panier()}});
+$('q').oninput=show;panier();
+db.from('produits').select().order('id').then(({data,error})=>{
+if(error){$('g').textContent='Impossible de charger les produits. Actualisez la page.';return}
+P=data.map(p=>[ech(p.nom),ech(p.desc),ech(p.cat),ech(p.photo),p.prix]);show()});
+</script></body></html>

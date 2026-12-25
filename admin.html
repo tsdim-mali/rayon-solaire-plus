@@ -1,0 +1,37 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration</title>
+<style>body{font:16px system-ui;max-width:700px;margin:auto;padding:1rem}input,button{font:inherit;padding:.5rem;margin:.2rem 0;max-width:100%}.l{border-bottom:1px solid #ccc;padding:.5rem 0}img{width:50px;height:50px;object-fit:contain;vertical-align:middle}</style>
+<h1>Administration</h1><p id="msg" role="status"></p>
+<form id="c"><input name="email" type="email" placeholder="E-mail" required> <input name="mdp" type="password" placeholder="Mot de passe" required> <button>Se connecter</button></form>
+<div id="zone" hidden><p><a href="index.html">Voir le site</a> <button id="out">Se déconnecter</button></p>
+<form id="f"><input name="nom" placeholder="Nom" required> <input name="desc" placeholder="Description">
+<input name="cat" placeholder="Catégorie" required> <input name="prix" type="number" min="0" step="1" placeholder="Prix en FCFA">
+<input name="photo" type="file" accept="image/*" required> <button>Ajouter le produit</button></form>
+<p><button id="imp" hidden>Importer les produits de départ</button></p><div id="l"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="produits.js"></script>
+<script>
+const $=i=>document.getElementById(i),c=$('c'),f=$('f');
+const prix=v=>v===''?null:Number(v);
+const dire=(r,ok)=>{$('msg').textContent=r.error?'Échec : '+r.error.message:ok;return !r.error};
+async function liste(){
+  const r=await db.from('produits').select().order('id');if(!dire(r,$('msg').textContent))return;
+  $('imp').hidden=r.data.length>0;$('l').textContent='';
+  r.data.forEach(p=>{const d=document.createElement('div');d.className='l';
+    d.innerHTML='<img alt=""> <input aria-label="Nom"> <input type="number" min="0" step="1" aria-label="Prix" placeholder="Prix en FCFA"> <button>Enregistrer</button> <button>Supprimer</button>';
+    const [img,n,x,s,z]=d.children;img.src=p.photo;n.value=p.nom;x.value=p.prix??'';
+    s.onclick=async()=>{dire(await db.from('produits').update({nom:n.value,prix:prix(x.value)}).eq('id',p.id).select().single(),'Produit modifié.')};
+    z.onclick=async()=>{if(confirm('Supprimer ce produit ?')&&dire(await db.from('produits').delete().eq('id',p.id),'Produit supprimé.'))liste()};
+    $('l').append(d)})}
+function ouvrir(oui){c.hidden=oui;$('zone').hidden=!oui;if(oui)liste()}
+c.onsubmit=async e=>{e.preventDefault();if(dire(await db.auth.signInWithPassword({email:c.email.value,password:c.mdp.value}),''))ouvrir(true)};
+$('out').onclick=async()=>{await db.auth.signOut();ouvrir(false)};
+$('imp').onclick=async()=>{$('imp').disabled=true;if(dire(await db.from('produits').insert(PRODUITS.map(({id,...p})=>p)),'Produits importés.'))liste();$('imp').disabled=false};
+f.onsubmit=async e=>{e.preventDefault();
+  try{const im=await createImageBitmap(f.photo.files[0]),k=Math.min(1,500/Math.max(im.width,im.height)),v=document.createElement('canvas');
+    v.width=im.width*k;v.height=im.height*k;const g=v.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,v.width,v.height);g.drawImage(im,0,0,v.width,v.height);
+    if(dire(await db.from('produits').insert({nom:f.nom.value,desc:f.desc.value,cat:f.cat.value,prix:prix(f.prix.value),photo:v.toDataURL('image/jpeg',.8)}),'Produit ajouté.')){f.reset();liste()}
+  }catch{$('msg').textContent='Image illisible. Choisissez une photo JPG ou PNG.'}};
+db.auth.getSession().then(r=>{if(r.data.session)ouvrir(true)});
+</script>

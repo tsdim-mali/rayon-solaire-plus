@@ -1,0 +1,22 @@
+
+:root{color-scheme:light;--bg:#eef0e6;--card:#fff;--ink:#1d2a12;--mut:#59634d;--lime:#c6de3a;--sun:#f7c600;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#12170c;--card:#1e2615;--ink:#f1f5e3;--mut:#b5bfa5}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#12170c;--card:#1e2615;--ink:#f1f5e3;--mut:#b5bfa5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+a{color:inherit}.top{background:#1d2a12;color:#fff;padding:.5rem 1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+nav{background:var(--card);padding:.8rem 1rem;display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center}
+nav b{font-size:1.4rem;margin-right:auto}nav a{text-decoration:none}
+.m{display:grid;grid-template-columns:200px 1fr;gap:1rem;padding:1rem;max-width:1200px;margin:auto}
+aside{background:var(--card);align-self:start}
+button{font:inherit;cursor:pointer;color:var(--ink);background:none;border:0}
+aside button{display:block;width:100%;text-align:left;padding:.7rem 1rem;border-bottom:1px solid var(--bg)}
+aside button[aria-pressed=true]{background:var(--lime);color:#1d2a12;font-weight:700}
+input{width:100%;padding:.6rem;border:1px solid var(--mut);background:var(--card);color:var(--ink);margin-bottom:1rem;font:inherit}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.8rem}
+article{background:var(--card);padding:.5rem;display:flex;flex-direction:column}
+article img{width:100%;height:130px;object-fit:contain;background:#cddc4a}
+article h3{margin:.5rem 0 0;font-size:1rem}article p{margin:0 0 .5rem;color:var(--mut);flex:1}
+.add{border-top:1px solid var(--mut);padding:.5rem;font-weight:700}.add:hover{background:var(--sun);color:#1d2a12}
+section{background:var(--card);padding:1rem;margin-top:1rem}
+.go{display:inline-block;background:var(--sun);color:#1d2a12;padding:.6rem 1rem;font-weight:700;text-decoration:none}
+@media(max-width:640px){.m{grid-template-columns:1fr}aside{display:flex;flex-wrap:wrap}aside button{width:auto}}
